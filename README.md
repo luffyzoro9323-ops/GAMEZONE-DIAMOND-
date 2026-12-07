@@ -96,3 +96,85 @@ alert("Your details are ready. Contact the store owner to confirm your order.");
 </script>
 </body>
 </html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAMEZONE DIAMOND</title>
+<style>
+body{margin:0;background:#101827;color:white;font-family:Arial;text-align:center}
+header{background:#172b4d;padding:25px}
+h1{color:#00e5ff}
+.container{padding:18px;max-width:500px;margin:auto}
+.card{background:#1c2b40;padding:16px;margin:12px 0;border-radius:12px}
+button{background:#00c8ff;border:0;padding:12px 22px;border-radius:8px;font-weight:bold}
+input{padding:12px;width:85%;margin:8px;border-radius:7px;border:0}
+.price{color:#00ffae;font-weight:bold}
+</style>
+</head>
+<body>
+<header>
+<h1>GAMEZONE DIAMOND</h1>
+<p>MLBB Diamond Store</p>
+</header>
+
+<div class="container">
+<h2>Player Details</h2>
+<input id="player" placeholder="Enter Player ID">
+<input id="server" placeholder="Enter Server ID">
+
+<h2>Diamond Price List</h2>
+
+<div id="products"></div>
+
+<h2>Place Your Order</h2>
+<button onclick="order()">Order on WhatsApp</button>
+</div>
+
+<script>
+const products = [
+["Weekly Pass",160],
+["1x Weekly Pass",160],
+["2x Weekly Pass",320],
+["3x Weekly Pass",480],
+["5x Weekly Pass",800],
+["10x Weekly Pass",1600]
+];
+
+const diamonds = [
+["86 Diamonds",0],
+["172 Diamonds",0],
+["257 Diamonds",0],
+["343 Diamonds",0],
+["429 Diamonds",0],
+["514 Diamonds",0],
+["706 Diamonds",0],
+["1050 Diamonds",0],
+["1412 Diamonds",0],
+["2195 Diamonds",0],
+["3688 Diamonds",0],
+["5532 Diamonds",0],
+["9288 Diamonds",0]
+];
+
+const box=document.getElementById("products");
+
+products.forEach(p=>{
+box.innerHTML+=`<div class="card">${p[0]}<p class="price">₹${p[1]}</p></div>`;
+});
+
+diamonds.forEach(p=>{
+box.innerHTML+=`<div class="card">${p[0]}<p>Price: Update soon</p></div>`;
+});
+
+function order(){
+const id=document.getElementById("player").value;
+const server=document.getElementById("server").value;
+if(!id||!server){alert("Enter Player ID and Server ID");return;}
+alert("Player ID: "+id+"\nServer ID: "+server+"\nPlease contact store owner to confirm order.");
+}
+</script>
+</body>
+</html>
